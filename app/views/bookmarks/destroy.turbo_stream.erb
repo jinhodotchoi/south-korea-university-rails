@@ -1,0 +1,8 @@
+<%= turbo_stream.replace dom_id(@university, :bookmark) do %>
+  <%= button_to bookmarks_path(university_id: @university.id), method: :post, class: "inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium", data: { turbo_frame: dom_id(@university, :bookmark) } do %>
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+    </svg>
+    북마크
+  <% end %>
+<% end %>

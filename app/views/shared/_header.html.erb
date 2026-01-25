@@ -1,0 +1,121 @@
+<header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center min-w-[180px]">
+        <%= link_to root_path, class: "flex items-center space-x-2.5 group" do %>
+          <span class="text-2xl transform group-hover:scale-110 transition-transform duration-200">🎓</span>
+          <span class="font-bold text-xl text-gray-900 hidden sm:block tracking-tight">한국 대학교 지도</span>
+        <% end %>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center space-x-1">
+        <%= link_to "지도", map_path, class: "px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-medium transition-all duration-200" %>
+        <%= link_to "대학교", universities_path, class: "px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-medium transition-all duration-200" %>
+        <%= link_to "커뮤니티", community_path, class: "px-4 py-2 text-gray-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-medium transition-all duration-200" %>
+      </nav>
+
+      <!-- Search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-6 lg:mx-8">
+        <%= form_with url: search_path, method: :get, local: true, class: "relative w-full" do %>
+          <div class="relative group">
+            <div class="absolute left-3.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gray-200/80 group-focus-within:bg-primary-100 flex items-center justify-center transition-colors duration-200">
+              <svg class="w-4 h-4 text-gray-500 group-focus-within:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <input type="text" name="q" value="<%= params[:q] %>" placeholder="대학교 검색..."
+                   class="w-full pl-14 pr-4 py-2.5 bg-gray-100 border border-gray-200/50 rounded-full text-sm focus:bg-white focus:border-primary-300 focus:ring-2 focus:ring-primary-500/20 focus:shadow-lg transition-all duration-200 placeholder:text-gray-400">
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Auth -->
+      <div class="flex items-center space-x-3">
+        <% if user_signed_in? %>
+          <div class="relative" data-controller="dropdown">
+            <button type="button" data-action="click->dropdown#toggle" class="flex items-center space-x-2.5 px-3 py-2 rounded-full hover:bg-gray-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center text-white font-semibold shadow-sm">
+                <%= current_user.name.first.upcase %>
+              </div>
+              <span class="hidden sm:block text-sm font-medium text-gray-700"><%= current_user.name %></span>
+              <svg class="w-4 h-4 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-dropdown-target="icon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <div data-dropdown-target="menu" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-2xl py-2 z-50 border border-gray-200/80 transform origin-top-right transition-all duration-200">
+              <%= link_to my_bookmarks_path, class: "flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors" do %>
+                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+                내 북마크
+              <% end %>
+              <%= link_to my_posts_path, class: "flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors" do %>
+                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                내 게시글
+              <% end %>
+              <%= link_to my_settings_path, class: "flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors" do %>
+                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                설정
+              <% end %>
+              <div class="h-px bg-gray-200 my-2"></div>
+              <%= button_to destroy_user_session_path, method: :delete, class: "flex items-center w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors" do %>
+                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                로그아웃
+              <% end %>
+            </div>
+          </div>
+        <% else %>
+          <%= link_to "로그인", new_user_session_path, class: "px-4 py-2 text-gray-600 hover:text-primary-600 font-medium transition-colors" %>
+          <%= link_to "회원가입", new_user_registration_path, class: "bg-gradient-to-r from-primary-600 to-primary-700 text-white px-5 py-2 rounded-full hover:shadow-lg hover:scale-105 font-medium transition-all duration-200" %>
+        <% end %>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button type="button" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 active:bg-gray-200 transition-colors" data-controller="mobile-menu" data-action="click->mobile-menu#toggle">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div data-mobile-menu-target="menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+      <div class="px-4 py-3 space-y-1">
+        <!-- Mobile Search -->
+        <%= form_with url: search_path, method: :get, local: true, class: "mb-4" do %>
+          <div class="relative group">
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gray-200/80 group-focus-within:bg-primary-100 flex items-center justify-center transition-colors duration-200">
+              <svg class="w-4 h-4 text-gray-500 group-focus-within:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <input type="text" name="q" value="<%= params[:q] %>" placeholder="대학교 검색..."
+                   class="w-full pl-14 pr-4 py-3 bg-gray-100 border border-gray-200/50 rounded-full text-sm focus:bg-white focus:border-primary-300 focus:ring-2 focus:ring-primary-500/20 transition-all">
+          </div>
+        <% end %>
+
+        <!-- Mobile Navigation Links -->
+        <%= link_to "지도", map_path, class: "block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-700 rounded-lg font-medium transition-colors", data: { action: "click->mobile-menu#close" } %>
+        <%= link_to "대학교", universities_path, class: "block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-700 rounded-lg font-medium transition-colors", data: { action: "click->mobile-menu#close" } %>
+        <%= link_to "커뮤니티", community_path, class: "block px-4 py-3 text-gray-700 hover:bg-primary-50 hover:text-primary-700 rounded-lg font-medium transition-colors", data: { action: "click->mobile-menu#close" } %>
+
+        <% unless user_signed_in? %>
+          <div class="pt-4 border-t border-gray-200 mt-4 space-y-2">
+            <%= link_to "로그인", new_user_session_path, class: "block px-4 py-3 text-center text-gray-700 hover:bg-gray-100 rounded-lg font-medium transition-colors", data: { action: "click->mobile-menu#close" } %>
+            <%= link_to "회원가입", new_user_registration_path, class: "block px-4 py-3 text-center bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-lg font-medium hover:shadow-lg transition-all", data: { action: "click->mobile-menu#close" } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</header>

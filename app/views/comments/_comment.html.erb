@@ -1,0 +1,25 @@
+<%= turbo_frame_tag dom_id(comment) do %>
+  <div class="bg-white rounded-lg border border-gray-200 p-5 shadow-sm hover:shadow-md hover:border-gray-300 transition-all duration-200" id="<%= dom_id(comment) %>">
+    <div class="flex gap-4">
+      <% if comment.author.avatar.attached? %>
+        <%= image_tag comment.author.avatar, class: "w-10 h-10 rounded-full ring-2 ring-gray-100" %>
+      <% else %>
+        <span class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 text-sm font-semibold flex-shrink-0 ring-2 ring-primary-50"><%= comment.author.name[0] %></span>
+      <% end %>
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-3">
+            <span class="font-semibold text-gray-900"><%= comment.author.name %></span>
+            <span class="text-sm text-gray-400"><%= time_ago_in_words(comment.created_at) %> 전</span>
+          </div>
+          <% if user_signed_in? && comment.owned_by?(current_user) %>
+            <%= button_to post_comment_path(comment.post, comment), method: :delete, data: { turbo_confirm: "댓글을 삭제하시겠습니까?" }, class: "text-sm font-medium text-gray-400 hover:text-red-600 transition-colors duration-200" do %>
+              삭제
+            <% end %>
+          <% end %>
+        </div>
+        <p class="text-gray-700 leading-relaxed"><%= comment.content %></p>
+      </div>
+    </div>
+  </div>
+<% end %>

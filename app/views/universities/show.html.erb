@@ -1,0 +1,120 @@
+<% content_for :title, "#{@university.name} - 한국 대학교 지도" %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Header -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-10">
+    <div class="aspect-[3/1] bg-gradient-to-br from-primary-600 to-primary-800 relative">
+      <% if @university.image_url.present? %>
+        <%= image_tag @university.image_url, alt: @university.name, class: "w-full h-full object-cover" %>
+      <% else %>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="text-9xl opacity-30">🏛️</span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <h1 class="text-3xl font-bold text-gray-900"><%= @university.name %></h1>
+            <span class="px-3 py-1 text-sm font-medium rounded-full <%= @university.university_type == '국립' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700' %>">
+              <%= @university.university_type %>
+            </span>
+          </div>
+          <p class="text-gray-600 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <%= @university.region %> · <%= @university.address %>
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <%= turbo_frame_tag dom_id(@university, :bookmark) do %>
+            <% if user_signed_in? %>
+              <% if @bookmarked %>
+                <%= button_to bookmark_path(@bookmark), method: :delete, class: "inline-flex items-center px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 font-medium", data: { turbo_frame: dom_id(@university, :bookmark) } do %>
+                  <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                  북마크됨
+                <% end %>
+              <% else %>
+                <%= button_to bookmarks_path(university_id: @university.id), method: :post, class: "inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium", data: { turbo_frame: dom_id(@university, :bookmark) } do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                  북마크
+                <% end %>
+              <% end %>
+            <% else %>
+              <%= link_to new_user_session_path, class: "inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium" do %>
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+                북마크
+              <% end %>
+            <% end %>
+          <% end %>
+
+          <% if @university.website.present? %>
+            <%= link_to @university.website, target: "_blank", rel: "noopener", class: "inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium" do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+              </svg>
+              홈페이지
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">설립연도</h3>
+      <p class="text-2xl font-bold text-gray-900"><%= @university.established || '-' %></p>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">유형</h3>
+      <p class="text-2xl font-bold text-gray-900"><%= @university.university_type %></p>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">지역</h3>
+      <p class="text-2xl font-bold text-gray-900"><%= @university.region %></p>
+    </div>
+  </div>
+
+  <% if @university.description.present? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-10">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">소개</h2>
+      <p class="text-gray-600 whitespace-pre-wrap"><%= @university.description %></p>
+    </div>
+  <% end %>
+
+  <!-- Related Posts -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-bold text-gray-900">관련 게시글</h2>
+      <%= link_to new_post_path(university_id: @university.id), class: "text-primary-600 hover:text-primary-700 text-sm font-medium" do %>
+        글 작성하기 →
+      <% end %>
+    </div>
+
+    <% if @related_posts.any? %>
+      <div class="space-y-6">
+        <% @related_posts.each do |post| %>
+          <%= link_to post_path(post), class: "block p-4 rounded-lg hover:bg-gray-50 transition-colors" do %>
+            <h3 class="font-medium text-gray-900"><%= post.title %></h3>
+            <p class="text-sm text-gray-500 mt-1"><%= post.author.name %> · <%= time_ago_in_words(post.created_at) %> 전</p>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 text-center py-8">아직 게시글이 없습니다.</p>
+    <% end %>
+  </div>
+</div>

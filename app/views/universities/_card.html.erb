@@ -1,0 +1,29 @@
+<%= link_to university_path(university), data: { turbo_frame: "_top" }, class: "block bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-xl hover:border-primary-300 hover:scale-[1.02] transition-all duration-300 overflow-hidden group" do %>
+  <div class="aspect-video bg-gradient-to-br from-primary-100 to-primary-200 relative overflow-hidden">
+    <% if university.image_url.present? %>
+      <%= image_tag university.image_url, alt: university.name, class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" %>
+    <% else %>
+      <div class="absolute inset-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+        <span class="text-6xl">🏛️</span>
+      </div>
+    <% end %>
+    <div class="absolute top-3 right-3">
+      <span class="px-3 py-1.5 text-xs font-semibold rounded-full backdrop-blur-sm <%= university.university_type == '국립' ? 'bg-blue-500/90 text-white' : 'bg-purple-500/90 text-white' %> shadow-lg">
+        <%= university.university_type %>
+      </span>
+    </div>
+  </div>
+  <div class="p-6">
+    <h3 class="font-bold text-gray-900 text-lg mb-2 group-hover:text-primary-600 transition-colors duration-200"><%= university.name %></h3>
+    <p class="text-sm text-gray-600 flex items-center mb-1">
+      <svg class="w-4 h-4 mr-1.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      <%= university.region %>
+    </p>
+    <% if university.established.present? %>
+      <p class="text-sm text-gray-500 mt-1.5">설립 <%= university.established %>년</p>
+    <% end %>
+  </div>
+<% end %>

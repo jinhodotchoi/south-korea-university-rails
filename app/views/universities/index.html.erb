@@ -1,0 +1,37 @@
+<% content_for :title, "대학교 목록 - 한국 대학교 지도" %>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">대학교 목록</h1>
+      <p class="text-gray-600 mt-1">전국 <%= @universities.total_count %>개 대학교</p>
+    </div>
+
+    <%= turbo_frame_tag "university_filters" do %>
+      <%= form_with url: universities_path, method: :get, data: { turbo_frame: "universities_list" }, class: "flex flex-wrap gap-4 mt-4 md:mt-0" do |f| %>
+        <%= f.select :region, options_for_select([["전체 지역", ""]] + KOREA_REGIONS.map { |r| [r[:name], r[:name]] }, params[:region]), {}, class: "px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all" %>
+        <%= f.select :type, options_for_select([["전체 유형", ""], ["국립", "국립"], ["사립", "사립"]], params[:type]), {}, class: "px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all" %>
+        <%= f.text_field :q, value: params[:q], placeholder: "대학명 검색...", class: "px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all" %>
+        <%= f.submit "검색", class: "px-5 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 active:bg-primary-800 transition-all shadow-sm hover:shadow text-sm font-semibold cursor-pointer" %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= turbo_frame_tag "universities_list" do %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @universities.each do |university| %>
+        <%= render "universities/card", university: university %>
+      <% end %>
+    </div>
+
+    <% if @universities.empty? %>
+      <div class="text-center py-12 text-gray-500">
+        검색 결과가 없습니다.
+      </div>
+    <% end %>
+
+    <div class="mt-8">
+      <%= paginate @universities %>
+    </div>
+  <% end %>
+</div>

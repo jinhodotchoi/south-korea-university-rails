@@ -1,0 +1,93 @@
+<% content_for :title, "한국 대학교 지도 - 전국 대학 정보" %>
+
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,...'); background-size: 30px 30px;"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-8">
+        대한민국 대학교를<br>
+        <span class="text-accent-400">한눈에</span> 살펴보세요
+      </h1>
+      <p class="text-xl text-primary-100 mb-10 max-w-2xl mx-auto">
+        전국 <%= @total_universities %>개 대학의 위치와 정보를 인터랙티브 지도에서 확인하고,
+        관심있는 대학을 저장하세요.
+      </p>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <%= link_to map_path, class: "inline-flex items-center justify-center px-8 py-4 bg-white text-primary-700 font-semibold rounded-full hover:bg-primary-50 transition-all shadow-lg" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          지도 보기
+        <% end %>
+        <%= link_to universities_path, class: "inline-flex items-center justify-center px-8 py-4 bg-primary-500 text-white font-semibold rounded-full hover:bg-primary-400 transition-all border-2 border-white/20" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          대학 목록
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-bold text-primary-600"><%= @total_universities %></div>
+        <div class="text-gray-600 mt-1">전국 대학교</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600">17</div>
+        <div class="text-gray-600 mt-1">시도별 분포</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600"><%= University.where(university_type: '국립').count %></div>
+        <div class="text-gray-600 mt-1">국립대학교</div>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600"><%= University.where(university_type: '사립').count %></div>
+        <div class="text-gray-600 mt-1">사립대학교</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Region Overview -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-gray-900 text-center mb-16">지역별 대학교</h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <% KOREA_REGIONS.each do |region| %>
+        <% count = @university_counts[region[:name]] || 0 %>
+        <%= link_to universities_path(region: region[:name]), class: "bg-white rounded-xl p-4 text-center shadow-sm hover:shadow-md transition-shadow border border-gray-100 hover:border-primary-200" do %>
+          <div class="w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center" style="background-color: <%= region[:color] %>20;">
+            <span class="text-xl">🏛️</span>
+          </div>
+          <div class="font-semibold text-gray-900"><%= region[:name] %></div>
+          <div class="text-sm text-gray-500"><%= count %>개 대학</div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-primary-700 text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-bold mb-6">지금 시작하세요</h2>
+    <p class="text-primary-100 text-lg mb-10">
+      회원가입하고 관심있는 대학교를 북마크하세요. 커뮤니티에서 정보를 공유할 수도 있습니다.
+    </p>
+    <% unless user_signed_in? %>
+      <%= link_to "무료로 시작하기", new_user_registration_path, class: "inline-flex items-center px-8 py-4 bg-white text-primary-700 font-semibold rounded-full hover:bg-primary-50 transition-all" %>
+    <% end %>
+  </div>
+</section>

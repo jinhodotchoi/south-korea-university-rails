@@ -1,0 +1,61 @@
+<footer class="bg-gradient-to-b from-white to-gray-50 border-t border-gray-200/80 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
+      <!-- Logo & Description -->
+      <div class="col-span-1 md:col-span-2">
+        <div class="flex items-center space-x-2.5 mb-5">
+          <span class="text-3xl">🎓</span>
+          <span class="font-bold text-xl text-gray-900 tracking-tight">한국 대학교 지도</span>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed max-w-md">
+          전국 대학교 정보를 한눈에 확인하고, 관심있는 대학을 북마크하세요.
+          커뮤니티에서 다양한 정보를 공유할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-4 text-sm uppercase tracking-wider">바로가기</h3>
+        <ul class="space-y-3 text-sm">
+          <li><%= link_to map_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">대학교 지도</span>
+          <% end %></li>
+          <li><%= link_to universities_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">대학교 목록</span>
+          <% end %></li>
+          <li><%= link_to community_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">커뮤니티</span>
+          <% end %></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="font-semibold text-gray-900 mb-4 text-sm uppercase tracking-wider">정보</h3>
+        <ul class="space-y-3 text-sm">
+          <li><%= link_to about_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">서비스 소개</span>
+          <% end %></li>
+          <li><%= link_to terms_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">이용약관</span>
+          <% end %></li>
+          <li><%= link_to privacy_path, class: "text-gray-600 hover:text-primary-600 transition-colors inline-flex items-center group" do %>
+            <span class="group-hover:translate-x-1 transition-transform">개인정보처리방침</span>
+          <% end %></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-200/80 mt-10 lg:mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500 space-y-4 sm:space-y-0">
+      <p class="flex items-center space-x-1">
+        <span>&copy; <%= Time.current.year %> 한국 대학교 지도.</span>
+        <span class="hidden sm:inline">All rights reserved.</span>
+      </p>
+      <p class="flex items-center space-x-2 text-xs">
+        <span class="px-2 py-1 bg-white border border-gray-200 rounded-md font-mono">Ruby on Rails</span>
+        <span class="text-gray-300">+</span>
+        <span class="px-2 py-1 bg-white border border-gray-200 rounded-md font-mono">Hotwire</span>
+      </p>
+    </div>
+  </div>
+</footer>
